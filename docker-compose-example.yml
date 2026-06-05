@@ -1,0 +1,15 @@
+version: '3'
+services:
+  aliyun-firewall-updater:
+    build: .
+    container_name: firewall_updater
+    restart: always
+    environment:
+      - ALI_KEY_ID=阿里云上你的Access Key ID
+      - ALI_KEY_SECRET=阿里云上你的Access Key Secret
+      - BARK_URL=你的BARK推送URL
+      - TZ=Asia/Shanghai(填部署服务器所在时区)
+      - DEFAULT_TARGET_PORT=远程服务器上配置的ssh端口
+      # 多实例统一配置: region:instance_id[:port[:备注名]]，多条用 | 分隔
+      # 同地域追加实例时，继续用 | 拼接即可，例如两台美国实例:
+      - FIREWALL_TARGETS=cn-shenzhen:04e17………………………………7d:port:备注1|us-west-1:613bd………………………………240:port:备注2
